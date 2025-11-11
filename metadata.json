@@ -1,0 +1,5 @@
+{
+  "name": "Analisador de Faturas com IA",
+  "description": "Uma aplicação para extrair dados de faturas de cartão de crédito usando IA. Faça o upload de um arquivo PDF ou PNG da sua fatura e a IA irá transformar as transações em uma tabela de dados estruturada.",
+  "requestFramePermissions": []
+}

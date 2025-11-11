@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - GEMINI_API_KEY=${GEMINI_API_KEY}
+        - VITE_APP_USERNAME=${VITE_APP_USERNAME}
+        - VITE_APP_PASSWORD=${VITE_APP_PASSWORD}
+    ports:
+      - "80:80"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - VITE_APP_USERNAME=${VITE_APP_USERNAME}
+      - VITE_APP_PASSWORD=${VITE_APP_PASSWORD}
+      - DATA_DIR=/data
+    volumes:
+      - invoice-data:/data
+    restart: unless-stopped
+
+volumes:
+  invoice-data:
+    driver: local
